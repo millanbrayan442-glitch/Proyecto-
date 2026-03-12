@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iniciar Sesión - Sistema Académico</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body class="login-body">
+    <div class="login-container">
+        <div class="login-box">
+            <h1>Sistema de Gestión Académica</h1>
+            <p class="login-subtitulo">Ingresa tus datos</p>
+            
+            <form id="form-login">
+                <div class="campo">
+                    <label>Usuario</label>
+                    <input type="text" id="usuario" placeholder="Ingresa tu usuario" required>
+                </div>
+                
+                <div class="campo">
+                    <label>Contraseña</label>
+                    <input type="password" id="password" placeholder="Ingresa tu contraseña" required>
+                </div>
+                
+                <div class="login-acciones">
+                    <button type="submit" class="btn-ingresar">Ingresar</button>
+                    <button type="button" class="btn-registrar" onclick="location.href='registro.html'">Registrarse</button>
+                </div>
+            </form>
+            
+        
+        </div>
+    </div>
+
+    <script>
+    document.getElementById('form-login').addEventListener('submit', async function(e) {
+        e.preventDefault();
+        
+        const usuario = document.getElementById('usuario').value;
+        const password = document.getElementById('password').value;
+        
+        const formData = new FormData();
+        formData.append('usuario', usuario);
+        formData.append('password', password);
+        
+        try {
+            const response = await fetch('php/login.php', {
+                method: 'POST',
+                body: formData
+            });
+            
+            const data = await response.json();
+            
+            if (data.success) {
+                mostrarMensaje('✅ ' + data.message, 'exito');
+                setTimeout(() => {
+                    window.location.href = 'index.html';
+                }, 1500);
+            } else {
+                mostrarMensaje('❌ ' + data.message, 'error');
+            }
+        } catch (error) {
+            mostrarMensaje('❌ Error de conexión', 'error');
+        }
+    });
+    
+    function mostrarMensaje(texto, tipo) {
+        const mensaje = document.createElement('div');
+        mensaje.className = `mensaje-flotante ${tipo}`;
+        mensaje.textContent = texto;
+        document.body.appendChild(mensaje);
+        
+        setTimeout(() => mensaje.classList.add('mostrar'), 10);
+        setTimeout(() => {
+            mensaje.classList.remove('mostrar');
+            setTimeout(() => mensaje.remove(), 300);
+        }, 3000);
+    }
+    </script>
+</body>
+</html>

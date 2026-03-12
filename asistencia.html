@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Control de Asistencia</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Control de Asistencia</h1>
+            <p class="subtitulo">Registro de asistencia</p>
+        </div>
+
+        <!-- FORMULARIO -->
+        <div style="padding: 30px; background: #f8f9fc;">
+            <form id="form-asistencia" style="display: flex; flex-direction: column; gap: 20px;">
+                
+                <!-- DATOS DEL ALUMNO -->
+                <div style="background: white; padding: 25px; border-radius: 10px; border: 1px solid #ddd;">
+                    <h3 style="margin-bottom: 20px; color: #4e73df;">👤 DATOS DEL ALUMNO</h3>
+                    
+                    <div style="margin-bottom: 20px;">
+                        <label style="display: block; margin-bottom: 8px; font-weight: bold;">ID Alumno:</label>
+                        <input type="text" id="id_alumno" placeholder="Ej: 1, 2, 3..." required
+                               style="width: 100%; padding: 12px; border: 1px solid #ccc; border-radius: 8px;">
+                    </div>
+                    
+                    <div style="margin-bottom: 20px;">
+                        <label style="display: block; margin-bottom: 8px; font-weight: bold;">Nombre Alumno:</label>
+                        <input type="text" id="alumno" placeholder="Nombre completo del alumno" required
+                               style="width: 100%; padding: 12px; border: 1px solid #ccc; border-radius: 8px;">
+                    </div>
+                </div>
+
+                <!-- DATOS DEL MAESTRO Y GRUPO -->
+                <div style="background: white; padding: 25px; border-radius: 10px; border: 1px solid #ddd;">
+                    <h3 style="margin-bottom: 20px; color: #4e73df;">👨‍🏫 DATOS DEL MAESTRO Y GRUPO</h3>
+                    
+                    <div style="margin-bottom: 20px;">
+                        <label style="display: block; margin-bottom: 8px; font-weight: bold;">ID Maestro:</label>
+                        <input type="text" id="id_maestro" placeholder="Ej: 1, 2, 3..." required
+                               style="width: 100%; padding: 12px; border: 1px solid #ccc; border-radius: 8px;">
+                    </div>
+                    
+                    <div style="margin-bottom: 20px;">
+                        <label style="display: block; margin-bottom: 8px; font-weight: bold;">Nombre Maestro:</label>
+                        <input type="text" id="maestro" placeholder="Nombre completo del maestro" required
+                               style="width: 100%; padding: 12px; border: 1px solid #ccc; border-radius: 8px;">
+                    </div>
+                    
+                    <div style="margin-bottom: 20px;">
+                        <label style="display: block; margin-bottom: 8px; font-weight: bold;">Grupo:</label>
+                        <input type="text" id="grupo" placeholder="Ej: 6A Programación" required
+                               style="width: 100%; padding: 12px; border: 1px solid #ccc; border-radius: 8px;">
+                    </div>
+                    
+                    <div style="margin-bottom: 20px;">
+                        <label style="display: block; margin-bottom: 8px; font-weight: bold;">Especialidad:</label>
+                        <select id="especialidad" required style="width: 100%; padding: 12px; border: 1px solid #ccc; border-radius: 8px;">
+                            <option value="">Selecciona especialidad</option>
+                            <option value="1">Programación</option>
+                            <option value="2">Diseño Gráfico</option>
+                            <option value="3">Soporte Técnico</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- DATOS DE LA MATERIA -->
+                <div style="background: white; padding: 25px; border-radius: 10px; border: 1px solid #ddd;">
+                    <h3 style="margin-bottom: 20px; color: #4e73df;">📚 DATOS DE LA MATERIA</h3>
+                    
+                    <div style="margin-bottom: 20px;">
+                        <label style="display: block; margin-bottom: 8px; font-weight: bold;">ID Materia:</label>
+                        <input type="text" id="id_materia" placeholder="Ej: 1, 2, 3..." required
+                               style="width: 100%; padding: 12px; border: 1px solid #ccc; border-radius: 8px;">
+                    </div>
+                    
+                    <div style="margin-bottom: 20px;">
+                        <label style="display: block; margin-bottom: 8px; font-weight: bold;">Nombre Materia:</label>
+                        <input type="text" id="materia" placeholder="Ej: Programación Orientada a Objetos" required
+                               style="width: 100%; padding: 12px; border: 1px solid #ccc; border-radius: 8px;">
+                    </div>
+
+                    <div style="margin-bottom: 20px;">
+                        <label style="display: block; margin-bottom: 8px; font-weight: bold;">Hora de Inicio:</label>
+                        <input type="time" id="hora_inicio" value="08:00" required
+                               style="width: 100%; padding: 12px; border: 1px solid #ccc; border-radius: 8px;">
+                    </div>
+
+                    <div style="margin-bottom: 20px;">
+                        <label style="display: block; margin-bottom: 8px; font-weight: bold;">Hora de Finalización:</label>
+                        <input type="time" id="hora_fin" value="09:00" required
+                               style="width: 100%; padding: 12px; border: 1px solid #ccc; border-radius: 8px;">
+                    </div>
+                </div>
+
+                <!-- REGISTRO DE ASISTENCIA -->
+                <div style="background: white; padding: 25px; border-radius: 10px; border: 1px solid #ddd;">
+                    <h3 style="margin-bottom: 20px; color: #4e73df;">📅 REGISTRO DE ASISTENCIA</h3>
+                    
+                    <div style="display: flex; gap: 20px; margin-bottom: 30px; flex-wrap: wrap;">
+                        <div style="flex: 1;">
+                            <label style="display: block; margin-bottom: 8px; font-weight: bold;">Fecha:</label>
+                            <input type="date" id="fecha" required
+                                   style="width: 100%; padding: 12px; border: 1px solid #ccc; border-radius: 8px;">
+                        </div>
+                        
+                        <div style="flex: 1;">
+                            <label style="display: block; margin-bottom: 8px; font-weight: bold;">Parcial:</label>
+                            <select id="parcial" required style="width: 100%; padding: 12px; border: 1px solid #ccc; border-radius: 8px;">
+                                <option value="1">Parcial 1</option>
+                                <option value="2">Parcial 2</option>
+                                <option value="3">Parcial 3</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div style="margin-bottom: 20px;">
+                        <label style="display: block; margin-bottom: 15px; font-weight: bold;">Estado:</label>
+                        <div style="display: flex; gap: 30px; flex-wrap: wrap;">
+                            <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
+                                <input type="radio" name="estado" value="presente" checked style="width: 18px; height: 18px;"> 
+                                <span style="font-size: 1.1em;">✅ Presente</span>
+                            </label>
+                            
+                            <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
+                                <input type="radio" name="estado" value="ausente" style="width: 18px; height: 18px;"> 
+                                <span style="font-size: 1.1em;">❌ Ausente</span>
+                            </label>
+                            
+                            <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
+                                <input type="radio" name="estado" value="retardo" style="width: 18px; height: 18px;"> 
+                                <span style="font-size: 1.1em;">⏰ Retardo</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- BOTONES -->
+                <div style="display: flex; gap: 15px; margin-top: 20px; justify-content: flex-end;">
+                    <button type="submit" style="background: #1cc88a; color: white; border: none; padding: 15px 40px; border-radius: 8px; font-size: 1.1em; font-weight: bold; cursor: pointer;">
+                        💾 Guardar Asistencia
+                    </button>
+                    <a href="index.html" style="background: #858796; color: white; text-decoration: none; padding: 15px 40px; border-radius: 8px; font-size: 1.1em; font-weight: bold; text-align: center;">
+                        ⬅️ Volver
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+<script>
+document.getElementById('form-asistencia').addEventListener('submit', async function(e) {
+    e.preventDefault();
+    
+    const datos = {
+        id_alumno: document.getElementById('id_alumno').value,
+        alumno: document.getElementById('alumno').value,
+        id_maestro: document.getElementById('id_maestro').value,
+        maestro: document.getElementById('maestro').value,
+        grupo: document.getElementById('grupo').value,
+        especialidad: document.getElementById('especialidad').value,
+        id_materia: document.getElementById('id_materia').value,
+        materia: document.getElementById('materia').value,
+        hora_inicio: document.getElementById('hora_inicio').value,
+        hora_fin: document.getElementById('hora_fin').value,
+        fecha: document.getElementById('fecha').value,
+        parcial: document.getElementById('parcial').value,
+        estado: document.querySelector('input[name="estado"]:checked').value
+    };
+    
+    for (let campo in datos) {
+        if (!datos[campo]) {
+            mostrarMensaje('❌ Todos los campos son obligatorios', 'error');
+            return;
+        }
+    }
+    
+    try {
+        const response = await fetch('/proyectoxinas/php/guardar_asistencia.php', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/x-www-form-urlencoded'},
+            body: new URLSearchParams(datos)
+        });
+        
+        const result = await response.json();
+        
+        if (result.success) {
+            mostrarMensaje('✅ Asistencia guardada correctamente', 'exito');
+            document.getElementById('id_alumno').value = '';
+            document.getElementById('alumno').value = '';
+            document.getElementById('id_alumno').focus();
+        } else {
+            mostrarMensaje('❌ ' + result.message, 'error');
+        }
+    } catch (error) {
+        mostrarMensaje('❌ Error de conexión con el servidor', 'error');
+    }
+});
+
+function mostrarMensaje(texto, tipo) {
+    // Eliminar mensajes anteriores
+    const anteriores = document.querySelectorAll('.mensaje-flotante');
+    anteriores.forEach(m => m.remove());
+    
+    const mensaje = document.createElement('div');
+    mensaje.className = `mensaje-flotante ${tipo}`;
+    mensaje.textContent = texto;
+    document.body.appendChild(mensaje);
+    
+    setTimeout(() => mensaje.classList.add('mostrar'), 10);
+    setTimeout(() => {
+        mensaje.classList.remove('mostrar');
+        setTimeout(() => mensaje.remove(), 300);
+    }, 3000);
+}
+
+// Fecha actual
+document.addEventListener('DOMContentLoaded', function() {
+    const hoy = new Date().toISOString().split('T')[0];
+    document.getElementById('fecha').value = hoy;
+});
+</script>
+</body>
+</html>

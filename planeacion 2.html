@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Miss Portfolios - Planeación</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header estilo Mis Planeaciones -->
+        <div class="header-miss">
+            <h1>Mis Planeaciones</h1>
+            <p class="subtitulo-miss">Nombre Periodo</p>
+        </div>
+
+        <!-- Contenido principal -->
+        <div class="contenido-planeacion">
+            <div class="creador-box">
+                <h2>Creador Planeaciones</h2>
+                
+            </div>
+
+            
+
+            <!-- Formulario de planeación -->
+            <div class="formulario-planeacion">
+                <h3>📋 Planeación Didáctica</h3>
+                <div class="acciones">
+                        <button type="submit" class="btn-guardar">💾 Guardar Planeación</button>
+                        <a href="index.html" class="btn-volver">⬅️ Volver</a>
+                    </div>
+                <form id="form-planeacion">
+                    <div class="campo">
+                        <label>Unidad <span style="color: #f56565;">*</span></label>
+                        <input type="text" id="unidad" placeholder="Unidad de aprendizaje" required>
+                    </div>
+
+                    <div class="campo">
+                        <label>Competencias <span style="color: #f56565;">*</span></label>
+                        <textarea id="competencias" placeholder="Escribe las competencias" required></textarea>
+                    </div>
+
+                    <div class="campo">
+                        <label>Actividades</label>
+                        <textarea id="actividades" placeholder="Describe las actividades"></textarea>
+                    </div>
+
+                    <div class="campo">
+                        <label>Recursos</label>
+                        <input type="text" id="recursos" placeholder="Recursos didácticos">
+                    </div>
+
+                    <div class="campo">
+                        <label>Evaluación</label>
+                        <textarea id="evaluacion" placeholder="Criterios de evaluación"></textarea>
+                    </div>
+
+                    <div class="acciones">
+                        <button type="submit" class="btn-guardar">💾 Guardar Planeación</button>
+                        <a href="index.html" class="btn-volver">⬅️ Volver</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+    document.getElementById('form-planeacion')?.addEventListener('submit', async function(event) {
+        event.preventDefault();
+        
+        const unidad = document.getElementById('unidad').value;
+        const competencias = document.getElementById('competencias').value;
+        
+        if (!unidad || unidad.trim() === '') {
+            mostrarMensaje('❌ El campo "Unidad" es obligatorio', 'error');
+            return false;
+        }
+        
+        if (!competencias || competencias.trim() === '') {
+            mostrarMensaje('❌ El campo "Competencias" es obligatorio', 'error');
+            return false;
+        }
+        
+        // Enviar a la base de datos
+        const formData = new FormData();
+        formData.append('unidad', unidad);
+        formData.append('competencias', competencias);
+        formData.append('actividades', document.getElementById('actividades').value);
+        formData.append('recursos', document.getElementById('recursos').value);
+        formData.append('evaluacion', document.getElementById('evaluacion').value);
+        
+        try {
+            const response = await fetch('php/guardar_planeacion.php', {
+                method: 'POST',
+                body: formData
+            });
+            
+            const data = await response.json();
+            
+            if (data.success) {
+                mostrarMensaje('✅ ' + data.message, 'exito');
+                // Limpiar formulario
+                document.getElementById('form-planeacion').reset();
+            } else {
+                mostrarMensaje('❌ ' + data.message, 'error');
+                
+                // Si no está logueado, redirigir al login
+                if (data.message.includes('sesión')) {
+                    setTimeout(() => {
+                        window.location.href = 'login.html';
+                    }, 2000);
+                }
+            }
+        } catch (error) {
+            mostrarMensaje('❌ Error de conexión', 'error');
+        }
+        
+        return true;
+    });
+
+    function mostrarMensaje(texto, tipo) {
+        // Eliminar mensajes anteriores
+        const mensajesAnteriores = document.querySelectorAll('.mensaje-flotante');
+        mensajesAnteriores.forEach(m => m.remove());
+        
+        const mensaje = document.createElement('div');
+        mensaje.className = `mensaje-flotante ${tipo}`;
+        mensaje.textContent = texto;
+        document.body.appendChild(mensaje);
+        
+        setTimeout(() => mensaje.classList.add('mostrar'), 10);
+        setTimeout(() => {
+            mensaje.classList.remove('mostrar');
+            setTimeout(() => mensaje.remove(), 300);
+        }, 3000);
+    }
+    </script>
+</body>
+</html>

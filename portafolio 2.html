@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mis Portafolios</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header estilo Mis Portafolios -->
+        <div class="header-mis">
+            <h1>Mis Portafolios</h1>
+            <p class="subtitulo-mis">Portafolios</p>
+        </div>
+
+        <!-- Botón para DAR DE ALTA -->
+        <div class="toolbar-portafolio">
+            <button class="btn-dar-alta" onclick="mostrarFormulario()">
+                ➕ Dar de alta Portafolio
+            </button>
+        </div>
+
+        <!-- FORMULARIO NUEVO PORTAFOLIO (oculto inicialmente) -->
+        <div id="formulario-nuevo" class="formulario-portafolio" style="display: none;">
+            <h3>📋 Nuevo Portafolio</h3>
+            <form id="form-portafolio">
+                <div class="acciones">
+                    <a href="index.html" class="btn-volver-simple">← Volver al inicio</a>
+                    <button type="submit" class="btn-crear">💾 Crear Portafolio</button>
+                    <button type="button" class="btn-cancelar" onclick="ocultarFormulario()">❌ Cancelar</button>
+                </div>
+
+                <div class="campo">
+                    <label>Nombre <span style="color: #f56565;">*</span></label>
+                    <input type="text" id="nombre-portafolio" placeholder="Nombre del portafolio" required>
+                </div>
+
+                <div class="campo">
+                    <label>Periodo:</label>
+                    <select id="periodo">
+                        <option>2025-2026/2</option>
+                        <option>2025-2026/1</option>
+                        <option>2024-2025/2</option>
+                    </select>
+                </div>
+
+                <div class="campo">
+                    <label>Formato:</label>
+                    <select id="formato">
+                        <option>Seleccione el formato</option>
+                        <option>Digital</option>
+                        <option>Impreso</option>
+                        <option>Mixto</option>
+                    </select>
+                </div>
+
+                <div class="campo">
+                    <label>Carrera(s)</label>
+                    <input type="text" id="carrera" placeholder="Ej: Programación">
+                </div>
+
+                <div class="campo">
+                    <label>Grupo(s)</label>
+                    <input type="text" id="grupo" placeholder="Ej: 6A">
+                </div>
+
+                <div class="campo">
+                    <label>Especialidad</label>
+                    <select id="especialidad">
+                        <option>Sin formación laboral</option>
+                        <option>Programación</option>
+                        <option>Diseño Gráfico</option>
+                        <option>Soporte Técnico</option>
+                    </select>
+                </div>
+
+                <div class="campo">
+                    <label>Asignatura/Submódulo</label>
+                    <input type="text" id="asignatura" placeholder="Ej: Programación Orientada a Objetos">
+                </div>
+
+                <div class="campo">
+                    <label>Programa</label>
+                    <input type="text" id="programa" placeholder="Ej: Técnico en Programación">
+                </div>
+
+                <div class="campo">
+                    <label>Contexto</label>
+                    <textarea id="contexto" placeholder="Describe el contexto educativo..."></textarea>
+                </div>
+
+                <!-- Botones del formulario -->
+                <div class="acciones">
+                    <button type="submit" class="btn-crear">💾 Crear Portafolio</button>
+                    <button type="button" class="btn-cancelar" onclick="ocultarFormulario()">❌ Cancelar</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Lista de portafolios existentes -->
+        <div class="lista-simple">
+            <div class="portafolio-item-simple">
+                <span>Programación I</span>
+                <span class="periodo">2025-2026/2</span>
+            </div>
+            <div class="portafolio-item-simple">
+                <span>Bases de Datos</span>
+                <span class="periodo">2025-2026/2</span>
+            </div>
+            <div class="portafolio-item-simple">
+                <span>Diseño Web</span>
+                <span class="periodo">2025-2026/2</span>
+            </div>
+        </div>
+
+        <!-- Botón VOLVER -->
+        <div class="nav-simple">
+            <a href="index.html" class="btn-volver-simple">← Volver al inicio</a>
+        </div>
+    </div>
+
+    <script>
+    // Función para mostrar el formulario
+    function mostrarFormulario() {
+        document.getElementById('formulario-nuevo').style.display = 'block';
+        document.getElementById('formulario-nuevo').scrollIntoView({ behavior: 'smooth' });
+    }
+    
+    // Función para ocultar el formulario
+    function ocultarFormulario() {
+        document.getElementById('formulario-nuevo').style.display = 'none';
+        document.getElementById('form-portafolio').reset();
+    }
+
+    // Validar y guardar formulario
+    document.getElementById('form-portafolio')?.addEventListener('submit', async function(event) {
+        event.preventDefault();
+        
+        const nombre = document.getElementById('nombre-portafolio').value;
+        
+        if (!nombre || nombre.trim() === '') {
+            mostrarMensaje('❌ El campo "Nombre" es obligatorio', 'error');
+            return false;
+        }
+        
+        // Enviar a la base de datos
+        const formData = new FormData();
+        formData.append('nombre', nombre);
+        formData.append('periodo', document.getElementById('periodo').value);
+        formData.append('formato', document.getElementById('formato').value);
+        formData.append('carrera', document.getElementById('carrera').value);
+        formData.append('grupo', document.getElementById('grupo').value);
+        formData.append('especialidad', document.getElementById('especialidad').value);
+        formData.append('asignatura', document.getElementById('asignatura').value);
+        formData.append('programa', document.getElementById('programa').value);
+        formData.append('contexto', document.getElementById('contexto').value);
+        
+        try {
+            const response = await fetch('php/guardar_portafolio.php', {
+                method: 'POST',
+                body: formData
+            });
+            
+            const data = await response.json();
+            
+            if (data.success) {
+                mostrarMensaje('✅ ' + data.message, 'exito');
+                ocultarFormulario();
+                // Aquí podrías recargar la lista de portafolios
+                // location.reload();
+            } else {
+                mostrarMensaje('❌ ' + data.message, 'error');
+                
+                // Si no está logueado, redirigir al login
+                if (data.message.includes('sesión')) {
+                    setTimeout(() => {
+                        window.location.href = 'login.html';
+                    }, 2000);
+                }
+            }
+        } catch (error) {
+            mostrarMensaje('❌ Error de conexión', 'error');
+        }
+        
+        return true;
+    });
+
+    function mostrarMensaje(texto, tipo) {
+        // Eliminar mensajes anteriores
+        const mensajesAnteriores = document.querySelectorAll('.mensaje-flotante');
+        mensajesAnteriores.forEach(m => m.remove());
+        
+        const mensaje = document.createElement('div');
+        mensaje.className = `mensaje-flotante ${tipo}`;
+        mensaje.textContent = texto;
+        document.body.appendChild(mensaje);
+        
+        setTimeout(() => mensaje.classList.add('mostrar'), 10);
+        setTimeout(() => {
+            mensaje.classList.remove('mostrar');
+            setTimeout(() => mensaje.remove(), 300);
+        }, 3000);
+    }
+    </script>
+</body>
+</html>

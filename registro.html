@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro - Sistema Académico</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body class="login-body">
+    <div class="login-container">
+        <div class="login-box">
+            <h1>Registro de Usuario</h1>
+            <p class="login-subtitulo">Crea una cuenta para acceder</p>
+            
+            <form id="form-registro">
+                <div class="campo">
+                    <label>Usuario *</label>
+                    <input type="text" id="usuario" placeholder="Elige un nombre de usuario" required>
+                </div>
+                
+                <div class="campo">
+                    <label>Contraseña *</label>
+                    <input type="password" id="password" placeholder="Mínimo 6 caracteres" required>
+                </div>
+                
+                <div class="campo">
+                    <label>Nombre Completo</label>
+                    <input type="text" id="nombre_completo" placeholder="Tu nombre completo">
+                </div>
+                
+                <div class="campo">
+                    <label>Email</label>
+                    <input type="email" id="email" placeholder="correo@ejemplo.com">
+                </div>
+                
+                <div class="login-acciones">
+                    <button type="submit" class="btn-ingresar">Registrarse</button>
+                    <button type="button" class="btn-registrar" onclick="window.location.href='login.html'">Ya tengo cuenta</button>
+                </div>
+            </form>
+            
+ <div class="login-footer">
+    <a href="./login.html" class="btn-volver-simple">← Volver al login</a>
+</div>
+        </div>
+    </div>
+
+    <script>
+    document.getElementById('form-registro').addEventListener('submit', async function(e) {
+        e.preventDefault();
+        
+        const password = document.getElementById('password').value;
+        if (password.length < 6) {
+            mostrarMensaje('❌ La contraseña debe tener al menos 6 caracteres', 'error');
+            return;
+        }
+        
+        const formData = new FormData();
+        formData.append('usuario', document.getElementById('usuario').value);
+        formData.append('password', password);
+        formData.append('nombre_completo', document.getElementById('nombre_completo').value);
+        formData.append('email', document.getElementById('email').value);
+        
+        try {
+            const response = await fetch('php/registro.php', {
+                method: 'POST',
+                body: formData
+            });
+            
+            const data = await response.json();
+            
+            if (data.success) {
+                mostrarMensaje('✅ ' + data.message, 'exito');
+                setTimeout(() => {
+                    window.location.href = 'login.html';
+                }, 2000);
+            } else {
+                mostrarMensaje('❌ ' + data.message, 'error');
+            }
+        } catch (error) {
+            mostrarMensaje('❌ Error de conexión', 'error');
+        }
+    });
+    
+    function mostrarMensaje(texto, tipo) {
+        const mensaje = document.createElement('div');
+        mensaje.className = `mensaje-flotante ${tipo}`;
+        mensaje.textContent = texto;
+        document.body.appendChild(mensaje);
+        
+        setTimeout(() => mensaje.classList.add('mostrar'), 10);
+        setTimeout(() => {
+            mensaje.classList.remove('mostrar');
+            setTimeout(() => mensaje.remove(), 300);
+        }, 3000);
+    }
+    </script>
+</body>
+</html>

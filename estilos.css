@@ -1,0 +1,417 @@
+
+/* El * selecciona TODOS los elementos de la página */
+* {
+    margin: 0;                 /* Quita los márgenes por defecto */
+    padding: 0;                /* Quita los espacios internos por defecto */
+    box-sizing: border-box;    /* Hace que el padding no afecte el ancho total */
+    font-family: 'Segoe UI', Tahoma, Arial, sans-serif;  /* Fuente principal */
+}
+
+/* Estilo del fondo de la página */
+body {
+    background: #2c3e50;        /* Color azul oscuro de fondo */
+    min-height: 100vh;          /* Mínimo alto = toda la pantalla */
+    padding: 30px;              /* Espacio alrededor del contenido */
+}
+
+/* ===== CONTENEDOR PRINCIPAL ===== */
+/* La caja blanca donde va todo el contenido */
+.container {
+    max-width: 1100px;           /* Ancho máximo de la caja */
+    margin: 0 auto;              /* Centra la caja horizontalmente */
+    background: white;           /* Fondo blanco */
+    border-radius: 15px;         /* Esquinas redondeadas */
+    box-shadow: 0 10px 25px #0ae40eef;  /* Sombra alrededor */
+}
+
+/* ===== ENCABEZADOS (TÍTULOS PRINCIPALES) ===== */
+/* Estilo para el encabezado principal (index.html) */
+.header {
+    background: #1e3c72;         /* Azul marino */
+    color: hwb(0 6% 94%);                /* Texto negro */
+    padding: 40px 20px;          /* Espacio interno: 40px arriba/abajo, 20px izquierda/derecha */
+    text-align: center;          /* Texto centrado */
+}
+
+/* Encabezado para Miss Portfolios (planeación.html) */
+.header-miss {
+    background: #100f10;         /* negro */
+    color: white;
+    padding: 40px 20px;
+    text-align: center;
+}
+
+/* Encabezado para Mis Portafolios (portafolio.html) */
+.header-mis {
+    background: #2980b9;         /* Azul cielo */
+    color: white;
+    padding: 40px 20px;
+    text-align: center;
+}
+
+/* Tamaño de los títulos principales */
+.header h1, .header-miss h1, .header-mis h1 {
+    font-size: 2.5em;            /* Tamaño de letra grande */
+    margin-bottom: 15px;          /* Espacio debajo del título */
+}
+
+/* Texto secundario debajo del título */
+.subtitulo {
+    font-size: 1.1em;
+    opacity: 0.9;                 /* Un poco transparente */
+}
+
+/* ===== BOTONES PRINCIPALES (LOS DEL INICIO) ===== */
+/* Contenedor que agrupa todos los botones */
+.botones-container {
+    display: flex;                /* Coloca los botones en fila */
+    justify-content: center;      /* Centra los botones */
+    gap: 25px;                    /* Espacio entre botones */
+    padding: 50px 30px;           /* Espacio interno */
+    background: #f5f5f5;          /* Gris claro */
+    flex-wrap: wrap;              /* Si no caben, se apilan */
+}
+
+/* Estilo de cada botón cuadrado */
+.boton-caja {
+    display: flex;                /* Para centrar el contenido */
+    flex-direction: column;       /* Coloca ícono arriba y texto abajo */
+    align-items: center;          /* Centra horizontalmente */
+    justify-content: center;      /* Centra verticalmente */
+    width: 220px;                 /* Ancho fijo */
+    height: 220px;                /* Alto fijo (cuadrado) */
+    border-radius: 15px;          /* Esquinas redondeadas */
+    text-decoration: none;        /* Quita el subrayado del enlace */
+    color: white;                 /* Texto blanco */
+    transition: 0.3s;             /* Animación suave al pasar el mouse */
+    box-shadow: 0 20px 40px rgba(234, 9, 137, 0.888);  /* Sombra */
+}
+
+/* Efecto cuando pasas el mouse sobre el botón */
+.boton-caja:hover {
+    transform: scale(1.05);       /* Se agranda un 5% */
+    box-shadow: 0 8px 20px rgba(0,0,0,0.3);  /* Sombra más grande */
+}
+
+/* Tamaño del ícono dentro del botón */
+.boton-caja .icono {
+    font-size: 4em;               /* 4 veces el tamaño normal */
+    margin-bottom: 15px;           /* Espacio debajo del ícono */
+}
+
+/* Tamaño del texto dentro del botón */
+.boton-caja .texto {
+    font-size: 1.3em;
+    font-weight: bold;             /* Negritas */
+    text-align: center;
+}
+
+/* Colores específicos para cada botón */
+.boton-asistencia {
+    background: #e83e8c;           /* Rosa */
+}
+.boton-planeacion {
+    background: #4e73df;           /* Azul */
+}
+.boton-portafolio {
+    background: #1cc88a;           /* Verde */
+}
+.boton-descarga {
+    background: #f6c23e;           /* Amarillo */
+    color: hsl(0, 6%, 93%);                   /* Texto más oscuro para contraste */
+}
+.boton-descarga-manual {
+    background: #36b9cc;           /* Azul claro */
+}
+
+/* ===== FORMULARIOS (PLANEACIÓN Y PORTAFOLIO) ===== */
+/* Estilo para los formularios */
+.formulario-planeacion,
+.formulario-portafolio {
+    background: rgb(12, 12, 12);
+    padding: 40px;
+    margin: 30px;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    border: 1px solid #ddd;
+}
+
+/* Títulos de los formularios */
+.formulario-planeacion h3,
+.formulario-portafolio h3 {
+    font-size: 1.8em;
+    color: #333;
+    margin-bottom: 25px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #4e73df;  /* Línea azul debajo */
+}
+
+/* ===== CAMPOS DEL FORMULARIO ===== */
+/* Cada campo (label + input) */
+.campo {
+    margin-bottom: 20px;           /* Espacio entre campos */
+}
+
+/* Las etiquetas (label) de los campos */
+.campo label {
+    display: block;                /* Ocupa toda la línea */
+    margin-bottom: 8px;             /* Espacio debajo */
+    font-weight: bold;              /* Negritas */
+    color: #f4f1f1;
+}
+
+/* Los inputs, selects y textareas */
+.campo input,
+.campo select,
+.campo textarea {
+    width: 100%;                    /* Ocupan todo el ancho */
+    padding: 12px 15px;             /* Espacio interno */
+    border: 1px solid #ccc;         /* Borde gris */
+    border-radius: 8px;             /* Esquinas redondeadas */
+    font-size: 1em;
+}
+
+/* Cuando el campo está seleccionado (focus) */
+.campo input:focus,
+.campo select:focus,
+.campo textarea:focus {
+    outline: none;                  /* Quita el borde azul por defecto */
+    border-color: #4e73df;          /* Borde azul */
+    box-shadow: 0 0 5px #4e73df;    /* Resplandor azul */
+}
+
+/* Área de texto (textarea) más grande */
+.campo textarea {
+    min-height: 100px;              /* Alto mínimo */
+    resize: vertical;               /* Solo se puede estirar verticalmente */
+}
+
+/* ===== BOTONES DE ACCIÓN ===== */
+/* Contenedor de botones (Guardar, Cancelar, Volver) */
+.acciones {
+    display: flex;
+    gap: 15px;                      /* Espacio entre botones */
+    margin-top: 30px;
+    flex-wrap: wrap;                /* Se apilan en móvil */
+}
+
+/* Estilo base para todos los botones */
+.btn-guardar,
+.btn-crear,
+.btn-dar-alta,
+.btn-ingresar,
+.btn-registrar,
+.btn-filtrar {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+    font-size: 1em;
+    font-weight: bold;
+    cursor: pointer;                /* Manita al pasar */
+    transition: 0.3s;
+    color: white;
+}
+
+/* Botón GUARDAR (verde) */
+.btn-guardar, .btn-crear {
+    background: #1cc88a;            /* Verde */
+}
+
+/* Botón DAR DE ALTA (verde más grande) */
+.btn-dar-alta {
+    background: #1cc88a;
+    padding: 15px 40px;             /* Más grande */
+    font-size: 1.2em;
+}
+
+/* Botón CANCELAR (rojo) */
+.btn-cancelar {
+    background: #e74a3b;            /* Rojo */
+    color: white;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 8px;
+    font-size: 1em;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* Botón VOLVER (gris) */
+.btn-volver, .btn-volver-simple {
+    background: #252f7a;            /* Gris */
+    color: white;
+    text-decoration: none;
+    padding: 10px 20px;
+    border-radius: 4px;
+    display: inline-block;
+}
+
+/* Efectos hover (mouse encima) */
+.btn-guardar:hover,
+.btn-crear:hover,
+.btn-dar-alta:hover,
+.btn-ingresar:hover {
+    transform: translateY(-2px);    /* Se eleva un poco */
+    box-shadow: 0 5px 10px rgba(0,0,0,0.2);
+}
+
+.btn-cancelar:hover {
+    background: #c0392b;            /* Rojo más oscuro */
+}
+
+.btn-volver:hover {
+    background: #3f0d9c;            /* Gris más oscuro */
+}
+
+/* ===== PÁGINA DE LOGIN ===== */
+/* Fondo especial para la página de login */
+.login-body {
+    background: #030159;            /* Azul */
+    display: flex;
+    align-items: center;            /* Centra verticalmente */
+    justify-content: center;        /* Centra horizontalmente */
+    min-height: 100vh;
+}
+
+/* Caja blanca del login */
+.login-box {
+    background: rgb(15, 14, 14);
+    border-radius: 15px;
+    padding: 50px 40px;
+    width: 100%;
+    max-width: 450px;               /* No más ancho de 450px */
+    box-shadow: 0 15px 30px rgb(224, 7, 7);
+}
+
+/* Título del login */
+.login-box h1 {
+    color: #ebf0f3;
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+/* Botones del login (Ingresar y Registrarse) */
+.login-acciones {
+    display: flex;
+    gap: 15px;
+    margin-top: 30px;
+}
+
+.btn-ingresar {
+    background: #4e73df;            /* Azul */
+    flex: 2;                        /* Ocupa el doble de espacio */
+}
+
+.btn-registrar {
+    background: #1cc88a;            /* Verde */
+    flex: 1;                        /* Ocupa 1 parte */
+}
+
+/* ===== LISTA DE PORTAFOLIOS ===== */
+/* Contenedor de la lista */
+.lista-simple {
+    padding: 30px;
+    background: #f8f9fc;
+}
+
+/* Cada elemento de la lista */
+.portafolio-item-simple {
+    display: flex;
+    justify-content: space-between;  /* Texto a izquierda, periodo a derecha */
+    align-items: center;
+    padding: 20px;
+    background: white;
+    border-radius: 10px;
+    margin-bottom: 10px;
+    border: 1px solid #ddd;
+}
+
+/* Texto del periodo en la lista */
+.portafolio-item-simple .periodo {
+    background: #e3e6f0;            /* Gris claro */
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-size: 0.9em;
+}
+
+/* ===== PÁGINA DE ASISTENCIA ===== */
+/* Filtros (selects y fecha) */
+.filtros-asistencia {
+    display: flex;
+    gap: 15px;
+    padding: 30px;
+    background: #f8f9fc;
+    flex-wrap: wrap;
+    border-bottom: 1px solid #ddd;
+}
+
+/* Estilo de los selects y fecha */
+.filtros-asistencia select,
+.filtros-asistencia input {
+    padding: 12px 15px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    flex: 1;                        /* Todos del mismo tamaño */
+    min-width: 150px;
+}
+
+/* Tabla de asistencia */
+.tabla-asistencia {
+    padding: 30px;
+    overflow-x: auto;               /* Scroll horizontal si es necesario */
+}
+
+.tabla-asistencia table {
+    width: 100%;
+    border-collapse: collapse;      /* Bordes juntos */
+    background: white;
+}
+
+.tabla-asistencia th {
+    background: #4e73df;            /* Azul */
+    color: white;
+    padding: 15px;
+}
+
+.tabla-asistencia td {
+    padding: 12px;
+    border-bottom: 1px solid #ddd;
+    text-align: center;
+}
+
+/* ===== MENSAJES FLOTANTES ===== */
+/* Mensajes que aparecen en la esquina */
+.mensaje-flotante {
+    position: fixed;                /* Siempre visible */
+    top: 20px;
+    right: 20px;
+    padding: 15px 25px;
+    border-radius: 8px;
+    color: white;
+    font-weight: bold;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    transform: translateX(400px);   /* Oculto a la derecha */
+    transition: 0.3s;
+    z-index: 1000;                  /* Encima de todo */
+}
+
+/* Cuando se muestra */
+.mensaje-flotante.mostrar {
+    transform: translateX(0);        /* Aparece */
+}
+
+/* Colores según tipo */
+.mensaje-flotante.exito {
+    background: #1cc88a;            /* Verde */
+}
+.mensaje-flotante.error {
+    background: #e74a3b;            /* Rojo */
+}
+
+/* ===== PIE DE PÁGINA ===== */
+.footer-index {
+    text-align: center;
+    padding: 20px;
+    background: #11ddbf;            /* Azul oscuro */
+    color: white;
+}

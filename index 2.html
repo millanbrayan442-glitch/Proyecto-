@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Gestión Académica</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header con información de usuario -->
+        <div class="header">
+            <!-- Botón de CERRAR SESIÓN visible -->
+            <div style="position: absolute; top: 20px; right: 30px; display: flex; gap: 15px; align-items: center;">
+                <span id="nombre-usuario" style="background: rgba(255,255,255,0.2); padding: 8px 20px; border-radius: 30px; color: white; font-weight: 600;">👤 Cargando...</span>
+                <a href="php/cerrar_sesion.php" 
+                   style="background: #e74a3b; color: white; text-decoration: none; padding: 8px 20px; border-radius: 30px; font-weight: 600; border: 1px solid rgba(255,255,255,0.3);">
+                    🔴 Cerrar Sesión
+                </a>
+            </div>
+            
+            <h1>Sistema de Gestión Académica</h1>
+            <p class="subtitulo">didácticas.semis.gob.mx | Periodo: 2025-2026/2</p>
+        </div>
+
+        <!-- Botones principales en cajitas de colores -->
+        <div class="botones-container">
+            <a href="asistencia.html" class="boton-caja boton-asistencia">
+                <span class="icono">📝</span>
+                <span class="texto">Asistencia</span>
+            </a>
+
+            <a href="planeacion.html" class="boton-caja boton-planeacion">
+                <span class="icono">📝</span>
+                <span class="texto">Planeación</span>
+            </a>
+            
+            <a href="portafolio.html" class="boton-caja boton-portafolio">
+                <span class="icono">📂</span>
+                <span class="texto">Portafolios</span>
+            </a>
+            
+            <a href="REGLAMENTO.pdf" download class="boton-caja boton-descarga">
+                <span class="icono">⬇️</span>
+                <span class="texto">Descargar Reglamento</span>
+            </a>
+
+            <a href="PROYECTO ALUMNOS.2.pdf" download class="boton-caja boton-descarga-manual">
+                <span class="icono">⬇️</span>
+                <span class="texto">Descargar Manual</span>
+            </a>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer-index">
+            <p>© 2026 - Sistema de Portafolios</p>
+        </div>
+    </div>
+
+    <script>
+    // Verificar quién ha iniciado sesión
+    async function verificarSesion() {
+        try {
+            const response = await fetch('php/verificar_sesion.php');
+            const data = await response.json();
+            
+            const nombreSpan = document.getElementById('nombre-usuario');
+            
+            if (data.logueado) {
+                nombreSpan.innerHTML = `👤 ${data.usuario}`;
+            } else {
+                // Si no hay sesión, redirigir al login
+                window.location.href = 'login.html';
+            }
+        } catch (error) {
+            console.error('Error:', error);
+        }
+    }
+
+    verificarSesion();
+    </script>
+</body>
+</html>
